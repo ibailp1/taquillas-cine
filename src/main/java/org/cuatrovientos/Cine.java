@@ -6,14 +6,17 @@ public class Cine
     {
 		ColaCine cola = new ColaCine(ConfiguracionCine.ASIENTOS_CINE);
 		
-		Taquilla taquilla1 = new Taquilla("Taquilla 1", cola);
-		Thread hiloCola1 = new Thread(taquilla1);
+		for (int i = 0; i < ConfiguracionCine.CANTIDAD_TAQUILLAS; i++) {
+			Taquilla taquilla = new Taquilla("Taquilla " + i, cola);
+			Thread hiloCola = new Thread(taquilla);
 
-        Taquilla taquilla2 = new Taquilla("Taquilla 2", cola);
-		Thread hiloCola2 = new Thread(taquilla2);
+			hiloCola.start();
+		}
 		
 		GeneradorClientes generadorClientes = new GeneradorClientes(cola);
 		Thread hiloGeneradorClientes = new Thread(generadorClientes);
+
+		hiloGeneradorClientes.start();
 		
     }
 }
