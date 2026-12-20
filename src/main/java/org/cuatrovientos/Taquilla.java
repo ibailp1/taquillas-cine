@@ -43,5 +43,6 @@ public class Taquilla implements Runnable {
 
     public void cerrar() {
         this.abierto = false;
+        while (this.isAlive()) {}
     }
 }
