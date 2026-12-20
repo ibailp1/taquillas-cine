@@ -12,7 +12,12 @@ public class ColaCine {
         this.entradas = asientos;
     }
 
-    public String getCliente() {
+    public synchronized setCliente(String cliente) {
+        clientes.add(cliente);
+        notifyAll();
+    }
+
+    public synchronized String getCliente() {
         if (vendidas > maxEntradas) {
             return "";
         }
@@ -24,7 +29,7 @@ public class ColaCine {
         String cliente = clientes.get(0);
 
         clientes.remove(0);
-        
+
         return cliente;
     }
 }
