@@ -40,9 +40,25 @@ public class Cine
 			taquilla.cerrar();
 		}
 
-		System.out.println("Taquillas cerradas");
-
 		hiloGeneradorClientes.interrupt();
+
+		try {
+			hiloGeneradorClientes.join();
+		} catch (InterruptedException e) {
+			System.out.println("Error esperando al generador");
+		}
+
+		cola.cerrar();
+
+		for (Thread hilo : hilosColas) {
+			try {
+				hilo.join();
+			} catch (InterruptedException e) {
+				System.out.println("Error esperando a las taquillas");
+			}
+		}
+
+		System.out.println("Taquillas cerradas");
 
 
 		System.out.println("Clientes generados: " + generadorClientes.getContadorClientes());
