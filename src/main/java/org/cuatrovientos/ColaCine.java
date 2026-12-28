@@ -9,27 +9,37 @@ public class ColaCine {
     private int vendidas;
     
     public ColaCine(int asientos) {
-        this.entradas = asientos;
+        this.maxEntradas = asientos;
+        this.vendidas = 0;
     }
 
-    public synchronized setCliente(String cliente) {
+    public synchronized void setCliente(String cliente) {
         clientes.add(cliente);
         notifyAll();
     }
 
-    public synchronized String getCliente() {
+    public synchronized String getCliente() throws InterruptedException {
         if (vendidas > maxEntradas) {
-            return "";
+            return null;
         }
 
-        while (this.clientes.size() == 0) {
-            this.wait();
+        while (clientes.size() == 0) {
+            wait();
         }
 
         String cliente = clientes.get(0);
 
         clientes.remove(0);
+        vendidas++;
 
         return cliente;
     }
+
+    public int getCantidadClientes() {
+        return clientes.size();
+    }
+
+    public int getVendidas() {
+        return vendidas;
+    }    
 }

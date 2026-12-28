@@ -6,24 +6,27 @@ public class GeneradorClientes implements Runnable {
 
     private boolean abierto;
     private ColaCine cola;
+    private int contadorClientes;
 
     public GeneradorClientes(ColaCine cola) {
         this.cola = cola;
         this.abierto = true;
+        this.contadorClientes = 0;
     }
 
     private Random random = new Random();
 
-    private int numClientes = 0;
-
     @Override
 	public void run() {
 
-        while (this.abierto) {
-            String nuevoCliente = "Cliente nº" + numClientes;
+        while (abierto) {
+            String nuevoCliente = "Cliente nº" + contadorClientes;
             cola.setCliente(nuevoCliente);
+            contadorClientes++;
 
-            int tiempoEspera = random.nextInt(ConfiguracionCine.MIN_CLIENTES, ConfiguracionCine.MAX_CLIENTES);
+            int clientesPorMinuto = random.nextInt(ConfiguracionCine.MIN_CLIENTES, ConfiguracionCine.MAX_CLIENTES + 1);
+
+            int tiempoEspera = ConfiguracionCine.MINUTO_REAL / clientesPorMinuto;
             try {
                 Thread.sleep(tiempoEspera);
             } catch (InterruptedException e) {
@@ -33,5 +36,9 @@ public class GeneradorClientes implements Runnable {
         }
         
 	}
+
+    public int getContadorClientes() {
+        return contadorClientes;
+    }
 
 }

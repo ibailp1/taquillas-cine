@@ -1,8 +1,7 @@
 package org.cuatrovientos;
 
 import java.util.ArrayList;
-
-import com.sun.tools.javac.util.List;
+import java.util.List;
 
 public class Cine 
 {
@@ -31,12 +30,11 @@ public class Cine
 
 		hiloGeneradorClientes.start();
 		
-		boolean peliculaEmpezada = false;
-		while (!peliculaEmpezada) {
-			if (System.currentTimeMillis() - inicio > ConfiguracionCine.ABRIR_TAQUILLAS) {
-				peliculaEmpezada = true;
-			}
-		}
+		try {
+            Thread.sleep(ConfiguracionCine.ABRIR_TAQUILLAS);
+        } catch (InterruptedException e) {
+            System.out.println("Se ha interrumpido la simulación");
+        }
 
 		for (Taquilla taquilla : taquillas) {
 			taquilla.cerrar();
@@ -44,7 +42,12 @@ public class Cine
 
 		System.out.println("Taquillas cerradas");
 
-		generadorClientes.interrupt();
+		hiloGeneradorClientes.interrupt();
 
+
+		System.out.println("Clientes generados: " + generadorClientes.getContadorClientes());
+		System.out.println("Han entrado a ver la película: " + cola.getVendidas());
+		System.out.println("Se han quedado sin entrada: " + cola.getCantidadClientes());
+		System.out.println("Tiempo de simulación: " + (System.currentTimeMillis() - inicio) / 1000 + " segundos");
     }
 }
